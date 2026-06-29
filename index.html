@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work Hours Tracker – Angela</title>
+<title>Work + WHOOP Tracker – Angela</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{
   --bg: #f7f5f3;
@@ -25,24 +26,20 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px}
 h1{font-size:2rem;font-weight:800;letter-spacing:-.02em}
 h1 span{color:var(--accent)}
 .sub{color:var(--muted);font-size:.95rem;margin-top:4px}
-.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
 .grid{display:grid;gap:18px}
 .grid-2{grid-template-columns:1.35fr .9fr}
 @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
 label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-input,select{width:100%;font:inherit;font-size:.95rem;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border .15s}
-input:focus,select:focus{border-color:var(--accent)}
+input,select,textarea{width:100%;font:inherit;font-size:.95rem;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
-.col-3{grid-column:span 3}
-.col-4{grid-column:span 4}
-.col-5{grid-column:span 5}
-.col-6{grid-column:span 6}
-.col-12{grid-column:span 12}
+.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-12{grid-column:span 12}
 @media(max-width:600px){.col-3,.col-4,.col-5,.col-6{grid-column:span 12}}
 .btn{font:inherit;font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:10px;border:0;cursor:pointer;transition:transform .06s,opacity .15s}
 .btn:active{transform:scale(.98)}
@@ -50,18 +47,16 @@ input:focus,select:focus{border-color:var(--accent)}
 .btn-ghost{background:#f0ece7;color:var(--ink)}
 .btn-sm{padding:7px 12px;font-size:.82rem}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
-.kpi .n{font-size:1.6rem;font-weight:800}
-.kpi .l{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.kpi .n{font-size:1.5rem;font-weight:800}
+.kpi .l{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:12px 10px;border-bottom:2px solid var(--line);font-weight:700}
 td{padding:11px 10px;border-bottom:1px solid #eee8e2;vertical-align:middle}
 tr:hover td{background:#faf8f6}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:600;background:#f0ece7;color:#5a524b}
 .task-id{font-family:ui-monospace,monospace;font-size:.84rem;background:#f4f0ec;padding:2px 7px;border-radius:6px}
-.hours{font-weight:700}
 .right{text-align:right}
 .muted{color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:38px 10px}
@@ -73,35 +68,35 @@ footer{margin-top:40px;color:var(--muted);font-size:.82rem;text-align:center}
 a{color:var(--accent-2)}
 .project-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
 /* project colors */
-.pc0{background:#e85d3a}
-.pc1{background:#2b7a6b}
-.pc2{background:#d4a82a}
-.pc3{background:#6b5bcf}
-.pc4{background:#cf4b7a}
-.pc5{background:#3a8ecf}
-.pc6{background:#e0943a}
-.pc7{background:#5b9c3a}
-.pc8{background:#9b5bcf}
-.pc9{background:#3acfa8}
-/* matching badges */
-.b0{background:#e85d3a}
-.b1{background:#2b7a6b}
-.b2{background:#c4951a}
-.b3{background:#6b5bcf}
-.b4{background:#cf4b7a}
-.b5{background:#3a8ecf}
-.b6{background:#e0943a}
-.b7{background:#5b9c3a}
-.b8{background:#9b5bcf}
-.b9{background:#18a07a}
+.pc0{background:#e85d3a}.pc1{background:#2b7a6b}.pc2{background:#d4a82a}.pc3{background:#6b5bcf}.pc4{background:#cf4b7a}
+.pc5{background:#3a8ecf}.pc6{background:#e0943a}.pc7{background:#5b9c3a}.pc8{background:#9b5bcf}.pc9{background:#3acfa8}
+.b0{background:#e85d3a}.b1{background:#2b7a6b}.b2{background:#c4951a}.b3{background:#6b5bcf}.b4{background:#cf4b7a}
+.b5{background:#3a8ecf}.b6{background:#e0943a}.b7{background:#5b9c3a}.b8{background:#9b5bcf}.b9{background:#18a07a}
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:0}
+.tab{padding:10px 18px;font-weight:700;font-size:.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .12s;user-select:none}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+.view{display:none}
+.view.active{display:block}
+/* whoop */
+.whoop-kpi .n{font-size:1.4rem}
+.rc-green{color:#18a058;font-weight:700}
+.rc-yellow{color:#c4951a;font-weight:700}
+.rc-red{color:#d63a3a;font-weight:700}
+.chart-wrap{position:relative;height:260px;margin-top:8px}
+.chart-wrap.tall{height:320px}
+.whoop-table td,.whoop-table th{padding:8px 10px;font-size:.86rem}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.73rem;font-weight:700;color:#fff}
+.pill-green{background:#18a058}.pill-yellow{background:#c4951a}.pill-red{background:#d63a3a}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Work Hours <span>Tracker</span></h1>
-      <div class="sub">Log by task ID · color-coded by project · export to CSV / Google Sheets</div>
+      <h1>Work + <span>WHOOP</span> Tracker</h1>
+      <div class="sub">Log hours · track recovery · see how work hits your body 💪</div>
     </div>
     <div class="toolbar">
       <button class="btn btn-ghost btn-sm" id="exportCsv">⬇ Export CSV</button>
@@ -111,74 +106,138 @@ a{color:var(--accent-2)}
     </div>
   </header>
 
-  <div class="kpi-row" id="kpis">
-    <div class="kpi"><div class="n" id="k_today">0.0h</div><div class="l">Today</div></div>
-    <div class="kpi"><div class="n" id="k_week">0.0h</div><div class="l">This week</div></div>
-    <div class="kpi"><div class="n" id="k_month">0.0h</div><div class="l">This month</div></div>
-    <div class="kpi"><div class="n" id="k_total">0.0h</div><div class="l">All time</div></div>
-  </div>
+  <nav class="tabs">
+    <div class="tab active" data-view="work">📋 Work Hours</div>
+    <div class="tab" data-view="whoop">❤️ WHOOP</div>
+    <div class="tab" data-view="dashboard">📊 Dashboard</div>
+  </nav>
 
-  <div class="grid grid-2">
-    <div class="card">
-      <div style="font-weight:700;margin-bottom:14px">Add entry</div>
-      <form id="entryForm" class="row">
-        <div class="col-3">
-          <label>Date</label>
-          <input type="date" id="f_date" required>
-        </div>
-        <div class="col-3">
-          <label>Hours</label>
-          <input type="number" id="f_hours" step="0.25" min="0" placeholder="2.5" required>
-        </div>
-        <div class="col-6">
-          <label>Project</label>
-          <input type="text" id="f_project" list="projectList" placeholder="Compass Ultra" required>
-          <datalist id="projectList"></datalist>
-        </div>
-        <div class="col-6">
-          <label>Task ID</label>
-          <input type="text" id="f_task" placeholder="obsidian-284 / HAI-42 …" required>
-        </div>
-        <div class="col-6">
-          <label>Notes <span class="muted" style="font-weight:400;text-transform:none">(optional)</span></label>
-          <input type="text" id="f_notes" placeholder="Rubric repair, prompt eval…">
-        </div>
-        <div class="col-12" style="display:flex;gap:10px;margin-top:4px">
-          <button class="btn btn-primary" type="submit">+ Add entry</button>
-          <button class="btn btn-ghost" type="button" id="clearForm">Clear</button>
-        </div>
-      </form>
+  <!-- ============ WORK VIEW ============ -->
+  <div class="view active" id="view-work">
+    <div class="kpi-row" id="kpis">
+      <div class="kpi"><div class="n" id="k_today">0.0h</div><div class="l">Today</div></div>
+      <div class="kpi"><div class="n" id="k_week">0.0h</div><div class="l">This week</div></div>
+      <div class="kpi"><div class="n" id="k_month">0.0h</div><div class="l">This month</div></div>
+      <div class="kpi"><div class="n" id="k_total">0.0h</div><div class="l">All time</div></div>
     </div>
 
-    <div class="card">
-      <div style="font-weight:700;margin-bottom:12px">Projects</div>
-      <div id="projectChips" style="display:flex;flex-wrap:wrap;gap:8px;font-size:.83rem"></div>
-      <div style="margin-top:18px;font-size:.82rem;color:var(--muted);line-height:1.55">
-        Tasks are auto color-coded by project.<br>
-        Data is saved locally in your browser.<br>
-        Export CSV → File → Import in Google Sheets.
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:14px">Add entry</div>
+        <form id="entryForm" class="row">
+          <div class="col-3"><label>Date</label><input type="date" id="f_date" required></div>
+          <div class="col-3"><label>Hours</label><input type="number" id="f_hours" step="0.25" min="0" placeholder="2.5" required></div>
+          <div class="col-6"><label>Project</label><input type="text" id="f_project" list="projectList" placeholder="Compass Ultra" required><datalist id="projectList"></datalist></div>
+          <div class="col-6"><label>Task ID</label><input type="text" id="f_task" placeholder="obsidian-284 / HAI-42 …" required></div>
+          <div class="col-6"><label>Notes <span class="muted" style="font-weight:400;text-transform:none">(optional)</span></label><input type="text" id="f_notes" placeholder="Rubric repair, prompt eval…"></div>
+          <div class="col-12" style="display:flex;gap:10px;margin-top:4px">
+            <button class="btn btn-primary" type="submit">+ Add entry</button>
+            <button class="btn btn-ghost" type="button" id="clearForm">Clear</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px">Projects</div>
+        <div id="projectChips" style="display:flex;flex-wrap:wrap;gap:8px;font-size:.83rem"></div>
+        <div style="margin-top:18px;font-size:.82rem;color:var(--muted);line-height:1.55">
+          Tasks are auto color-coded by project.<br>
+          Data is saved locally in your browser.<br>
+          Export CSV → File → Import in Google Sheets.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="filter-bar">
+        <strong style="margin-right:6px">Entries</strong>
+        <select id="filterProject"><option value="">All projects</option></select>
+        <input type="month" id="filterMonth" title="Filter by month">
+        <input type="text" id="filterSearch" placeholder="Search task / notes…" style="flex:1;min-width:180px">
+        <button class="btn btn-ghost btn-sm" id="clearFilters">Clear filters</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="entriesTable"><thead><tr>
+          <th>Date</th><th>Project</th><th>Task ID</th><th>Notes</th><th class="right">Hours</th><th></th>
+        </tr></thead><tbody id="tbody"></tbody></table>
+        <div id="emptyState" class="empty" style="display:none">No entries yet. Add your first one above ☝️</div>
+      </div>
+      <div style="text-align:right;margin-top:10px;font-weight:700" id="filteredTotal"></div>
+    </div>
+  </div>
+
+  <!-- ============ WHOOP VIEW ============ -->
+  <div class="view" id="view-whoop">
+    <div class="kpi-row whoop-kpi" id="whoopKpis">
+      <div class="kpi"><div class="n" id="wk_recovery">—</div><div class="l">Latest recovery</div></div>
+      <div class="kpi"><div class="n" id="wk_sleep">—</div><div class="l">Last sleep</div></div>
+      <div class="kpi"><div class="n" id="wk_hrv">—</div><div class="l">HRV</div></div>
+      <div class="kpi"><div class="n" id="wk_strain">—</div><div class="l">Today strain</div></div>
+      <div class="kpi"><div class="n" id="wk_rhr">—</div><div class="l">RHR</div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px">Recovery score</div>
+        <div class="muted" style="font-size:.82rem">Green ≥67 · Yellow 34-66 · Red ≤33</div>
+        <div class="chart-wrap"><canvas id="chartRecovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px">Sleep duration</div>
+        <div class="muted" style="font-size:.82rem">hours per night</div>
+        <div class="chart-wrap"><canvas id="chartSleep"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px">Daily strain</div>
+        <div class="muted" style="font-size:.82rem">WHOOP strain 0–21</div>
+        <div class="chart-wrap"><canvas id="chartStrain"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px">Import WHOOP data</div>
+        <p class="muted" style="font-size:.86rem;line-height:1.5;margin-bottom:12px">
+          Paste WHOOP JSON export, or drop a <code>whoop.json</code> file.<br>
+          Expected shape: <code>[{date, recovery, sleep_hours, strain, hrv, rhr}, …]</code>
+        </p>
+        <textarea id="whoopImport" placeholder='[{"date":"2026-06-29","recovery":75,"sleep_hours":5.85,"strain":0.1,"hrv":35.4,"rhr":73}]' style="height:110px;font-family:ui-monospace,monospace;font-size:.82rem;margin-bottom:10px"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="whoopImportBtn">Import JSON</button>
+          <button class="btn btn-ghost btn-sm" id="whoopSampleBtn">Load sample data</button>
+          <button class="btn btn-ghost btn-sm" id="whoopClearBtn">Clear</button>
+          <input type="file" id="whoopFile" accept=".json" hidden>
+          <button class="btn btn-ghost btn-sm" id="whoopFileBtn">📁 Load file</button>
+        </div>
+        <div id="whoopImportMsg" style="margin-top:8px;font-size:.82rem"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div style="font-weight:700;margin-bottom:10px">Recent WHOOP entries</div>
+      <div style="overflow-x:auto">
+        <table class="whoop-table"><thead><tr>
+          <th>Date</th><th>Recovery</th><th class="right">Sleep</th><th class="right">Strain</th><th class="right">HRV</th><th class="right">RHR</th><th></th>
+        </tr></thead><tbody id="whoopTbody"></tbody></table>
+        <div id="whoopEmpty" class="empty">No WHOOP data yet – import above or click "Load sample data"</div>
       </div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:18px">
-    <div class="filter-bar">
-      <strong style="margin-right:6px">Entries</strong>
-      <select id="filterProject"><option value="">All projects</option></select>
-      <input type="month" id="filterMonth" title="Filter by month">
-      <input type="text" id="filterSearch" placeholder="Search task / notes…" style="flex:1;min-width:180px">
-      <button class="btn btn-ghost btn-sm" id="clearFilters">Clear filters</button>
+  <!-- ============ DASHBOARD VIEW ============ -->
+  <div class="view" id="view-dashboard">
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:4px">Work hours vs Recovery</div>
+      <div class="muted" style="font-size:.82rem;margin-bottom:6px">Are long work days tanking your recovery? 📉</div>
+      <div class="chart-wrap tall"><canvas id="chartCombined"></canvas></div>
     </div>
-    <div style="overflow-x:auto">
-      <table id="entriesTable">
-        <thead><tr>
-          <th>Date</th><th>Project</th><th>Task ID</th><th>Notes</th><th class="right">Hours</th><th></th>
-        </tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div id="emptyState" class="empty" style="display:none">No entries yet. Add your first one above ☝️</div>
+
+    <div class="grid grid-2" style="margin-top:18px">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px">Hours by project</div>
+        <div class="chart-wrap" style="height:240px"><canvas id="chartByProject"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px">Correlation</div>
+        <div id="corrBox" style="font-size:.92rem;line-height:1.8"></div>
+      </div>
     </div>
-    <div style="text-align:right;margin-top:10px;font-weight:700" id="filteredTotal"></div>
   </div>
 
   <footer>
@@ -187,24 +246,46 @@ a{color:var(--accent-2)}
 </div>
 
 <script>
-const LS_KEY = 'work_hours_v1';
-const COLORS = ['b0','b1','b2','b3','b4','b5','b6','b7','b8','b9'];
-const PCOLORS = ['pc0','pc1','pc2','pc3','pc4','pc5','pc6','pc7','pc8','pc9'];
+/* ===== STORAGE ===== */
+const LS_WORK = 'work_hours_v1';
+const LS_WHOOP = 'whoop_data_v1';
+let entries = []; try{ entries = JSON.parse(localStorage.getItem(LS_WORK)||'[]'); }catch(e){}
+let whoopData = []; try{ whoopData = JSON.parse(localStorage.getItem(LS_WHOOP)||'[]'); }catch(e){}
 
-let entries = [];
-try{ entries = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){}
+/* Pre-seed WHOOP with Angela's actual June 22-29 data if empty */
+if(!whoopData.length){
+  whoopData = [
+    {date:"2026-06-22", recovery:47, sleep_hours:0, strain:4.0, hrv:23.9, rhr:75},
+    {date:"2026-06-23", recovery:36, sleep_hours:0, strain:6.4, hrv:19.9, rhr:78},
+    {date:"2026-06-25", recovery:63, sleep_hours:6.63, strain:11.8, hrv:27.0, rhr:77},
+    {date:"2026-06-26", recovery:93, sleep_hours:6.57, strain:7.4, hrv:44.7, rhr:73},
+    {date:"2026-06-27", recovery:21, sleep_hours:3.12, strain:7.2, hrv:37.8, rhr:77},
+    {date:"2026-06-28", recovery:15, sleep_hours:4.9, strain:4.9, hrv:11.1, rhr:81},
+    {date:"2026-06-29", recovery:75, sleep_hours:5.85, strain:0.1, hrv:35.4, rhr:73},
+  ];
+  localStorage.setItem(LS_WHOOP, JSON.stringify(whoopData));
+}
 
 const $ = s => document.querySelector(s);
 const fmtH = n => (+n).toFixed(n%1?2:1).replace(/\.?0+$/,'')+'h';
 const todayStr = () => new Date().toISOString().slice(0,10);
 
-function save(){ localStorage.setItem(LS_KEY, JSON.stringify(entries)); }
-function projectColor(project){
-  const projects = [...new Set(entries.map(e=>e.project))].sort();
-  let idx = projects.indexOf(project);
-  if(idx<0) idx = Math.abs([...project].reduce((a,c)=>a+c.charCodeAt(0),0)) % 10;
-  return {badge: COLORS[idx%10], dot: PCOLORS[idx%10]};
-}
+/* ===== TABS ===== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    $('#view-'+t.dataset.view).classList.add('active');
+    if(t.dataset.view==='whoop') renderWhoop();
+    if(t.dataset.view==='dashboard') renderDashboard();
+  };
+});
+
+/* ===== WORK HOURS – same as v1 ===== */
+const COLORS = ['b0','b1','b2','b3','b4','b5','b6','b7','b8','b9'];
+const PCOLORS = ['pc0','pc1','pc2','pc3','pc4','pc5','pc6','pc7','pc8','pc9'];
+
 function projectMap(){
   const map = {};
   [...new Set(entries.map(e=>e.project))].sort().forEach((p,i)=>{
@@ -212,7 +293,7 @@ function projectMap(){
   });
   return map;
 }
-
+function saveWork(){ localStorage.setItem(LS_WORK, JSON.stringify(entries)); }
 function refreshProjects(){
   const projects = [...new Set(entries.map(e=>e.project))].sort();
   $('#projectList').innerHTML = projects.map(p=>`<option value="${p.replace(/"/g,'&quot;')}">`).join('');
@@ -223,7 +304,6 @@ function refreshProjects(){
     return `<span><span class="project-dot ${c.dot}"></span>${p}</span>`;
   }).join(' · ') : '<span class="muted">No projects yet</span>';
 }
-
 function kpis(){
   const now = new Date();
   const d0 = todayStr();
@@ -242,8 +322,7 @@ function kpis(){
   $('#k_month').textContent = fmtH(m);
   $('#k_total').textContent = fmtH(tot);
 }
-
-function render(){
+function renderWork(){
   refreshProjects(); kpis();
   const fp = $('#filterProject').value;
   const fm = $('#filterMonth').value;
@@ -262,7 +341,7 @@ function render(){
       <td><span class="badge ${c.badge}">${e.project}</span></td>
       <td><span class="task-id">${e.task.replace(/</g,'&lt;')}</span></td>
       <td class="muted">${(e.notes||'').replace(/</g,'&lt;')}</td>
-      <td class="right hours">${fmtH(e.hours)}</td>
+      <td class="right" style="font-weight:700">${fmtH(e.hours)}</td>
       <td><button class="del" data-i="${e._i}" title="Delete">×</button></td>
     </tr>`;
   }).join('');
@@ -270,11 +349,9 @@ function render(){
   const sum = rows.reduce((s,e)=>s+(+e.hours||0),0);
   $('#filteredTotal').textContent = rows.length ? `Filtered total: ${fmtH(sum)}  ·  ${rows.length} entries` : '';
   tbody.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
-    if(confirm('Delete this entry?')){ entries.splice(+b.dataset.i,1); save(); render(); }
+    if(confirm('Delete this entry?')){ entries.splice(+b.dataset.i,1); saveWork(); renderWork(); }
   });
 }
-
-// add
 $('#entryForm').onsubmit = e=>{
   e.preventDefault();
   entries.push({
@@ -284,19 +361,17 @@ $('#entryForm').onsubmit = e=>{
     task: $('#f_task').value.trim(),
     notes: $('#f_notes').value.trim(),
   });
-  save(); render();
+  saveWork(); renderWork();
   $('#f_task').value=''; $('#f_notes').value=''; $('#f_hours').value='';
   $('#f_task').focus();
 };
 $('#clearForm').onclick = ()=>{ $('#entryForm').reset(); $('#f_date').value = todayStr(); };
+$('#filterProject').onchange = renderWork;
+$('#filterMonth').onchange = renderWork;
+$('#filterSearch').oninput = renderWork;
+$('#clearFilters').onclick = ()=>{ $('#filterProject').value=''; $('#filterMonth').value=''; $('#filterSearch').value=''; renderWork(); };
 
-// filters
-$('#filterProject').onchange = render;
-$('#filterMonth').onchange = render;
-$('#filterSearch').oninput = render;
-$('#clearFilters').onclick = ()=>{ $('#filterProject').value=''; $('#filterMonth').value=''; $('#filterSearch').value=''; render(); };
-
-// export
+// export work data
 $('#exportCsv').onclick = ()=>{
   const rows = [['date','project','task_id','hours','notes'], ...entries.map(e=>[e.date,e.project,e.task,e.hours,e.notes||''])];
   const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
@@ -306,21 +381,18 @@ $('#exportCsv').onclick = ()=>{
 };
 $('#exportJson').onclick = ()=>{
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));
-  a.download='work-hours.json'; a.click();
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({entries,whoop:whoopData},null,2)],{type:'application/json'}));
+  a.download='work-hours-whoop.json'; a.click();
 };
-
-// import
 $('#importBtn').onclick = ()=>$('#importFile').click();
 $('#importFile').onchange = async e=>{
   const f=e.target.files[0]; if(!f) return;
   const txt = await f.text();
   try{
     let data;
-    if(f.name.endsWith('.json')) data = JSON.parse(txt);
-    else { // csv
+    if(f.name.endsWith('.json')){ data = JSON.parse(txt); data = data.entries || data; }
+    else {
       const lines = txt.trim().split(/\r?\n/);
-      const head = lines[0].toLowerCase();
       data = lines.slice(1).map(l=>{
         const m = [...l.matchAll(/"([^"]*(?:""[^"]*)*)"/g)].map(x=>x[1].replace(/""/g,'"'));
         const [date,project,task,hours,notes] = m;
@@ -329,15 +401,198 @@ $('#importFile').onchange = async e=>{
     }
     if(Array.isArray(data) && confirm(`Import ${data.length} entries? This will merge with existing.`)){
       entries = entries.concat(data.filter(x=>x.date&&x.project&&x.task));
-      save(); render();
+      saveWork(); renderWork();
     }
   }catch(err){ alert('Import failed: '+err.message); }
   e.target.value='';
 };
 
-// init
+/* ===== WHOOP ===== */
+function saveWhoop(){ localStorage.setItem(LS_WHOOP, JSON.stringify(whoopData)); }
+function rcClass(n){ return n>=67?'rc-green':n>=34?'rc-yellow':'rc-red'; }
+function rcPill(n){ const c=n>=67?'green':n>=34?'yellow':'red'; return `<span class="pill pill-${c}">${n}%</span>`; }
+
+let chRecovery=null, chSleep=null, chStrain=null, chCombined=null, chByProject=null;
+
+function renderWhoop(){
+  const sorted = [...whoopData].sort((a,b)=>a.date.localeCompare(b.date));
+  const labels = sorted.map(d=>d.date.slice(5));
+  // KPIs – latest
+  const latest = sorted[sorted.length-1];
+  if(latest){
+    $('#wk_recovery').innerHTML = `<span class="${rcClass(latest.recovery)}">${latest.recovery}%</span>`;
+    $('#wk_sleep').textContent = latest.sleep_hours ? latest.sleep_hours.toFixed(1)+'h' : '—';
+    $('#wk_hrv').textContent = latest.hrv ? latest.hrv.toFixed(1)+' ms' : '—';
+    $('#wk_strain').textContent = latest.strain != null ? latest.strain.toFixed(1) : '—';
+    $('#wk_rhr').textContent = latest.rhr ? latest.rhr+' bpm' : '—';
+  }
+  // table
+  const tbody = $('#whoopTbody');
+  const rows = [...sorted].reverse();
+  tbody.innerHTML = rows.map((d,i)=>`
+    <tr>
+      <td>${d.date}</td>
+      <td>${d.recovery!=null?rcPill(d.recovery):'—'}</td>
+      <td class="right">${d.sleep_hours?d.sleep_hours.toFixed(2)+'h':'—'}</td>
+      <td class="right">${d.strain!=null?d.strain.toFixed(1):'—'}</td>
+      <td class="right">${d.hrv||'—'}</td>
+      <td class="right">${d.rhr||'—'}</td>
+      <td><button class="del" data-wd="${whoopData.indexOf(d)}" title="Delete">×</button></td>
+    </tr>`).join('');
+  $('#whoopEmpty').style.display = rows.length ? 'none' : '';
+  tbody.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+    if(confirm('Delete this WHOOP entry?')){
+      whoopData.splice(+b.dataset.wd,1); saveWhoop(); renderWhoop();
+    }
+  });
+  // charts
+  const commonOpts = {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false}}, y:{beginAtZero:true, grid:{color:'#eee8e2'}}}
+  };
+  if(chRecovery) chRecovery.destroy();
+  chRecovery = new Chart($('#chartRecovery'), {
+    type:'bar',
+    data:{labels, datasets:[{data:sorted.map(d=>d.recovery||0),
+      backgroundColor:sorted.map(d=>d.recovery>=67?'#18a058':d.recovery>=34?'#c4951a':'#d63a3a'),
+      borderRadius:5}]},
+    options:{...commonOpts, scales:{...commonOpts.scales, y:{...commonOpts.scales.y, max:100}}}
+  });
+  if(chSleep) chSleep.destroy();
+  chSleep = new Chart($('#chartSleep'), {
+    type:'line',
+    data:{labels, datasets:[{data:sorted.map(d=>d.sleep_hours||null), borderColor:'#2b7a6b', backgroundColor:'rgba(43,122,107,.12)', tension:.35, fill:true, pointRadius:3}]},
+    options:commonOpts
+  });
+  if(chStrain) chStrain.destroy();
+  chStrain = new Chart($('#chartStrain'), {
+    type:'bar',
+    data:{labels, datasets:[{data:sorted.map(d=>d.strain||0), backgroundColor:'#e85d3a', borderRadius:5}]},
+    options:commonOpts
+  });
+}
+
+// whoop import
+$('#whoopImportBtn').onclick = ()=>{
+  try{
+    const data = JSON.parse($('#whoopImport').value);
+    if(!Array.isArray(data)) throw new Error('Expected an array');
+    let added=0;
+    for(const d of data){
+      if(!d.date) continue;
+      const idx = whoopData.findIndex(x=>x.date===d.date);
+      const row = {
+        date: d.date,
+        recovery: d.recovery ?? null,
+        sleep_hours: d.sleep_hours ?? d.sleep ?? null,
+        strain: d.strain ?? null,
+        hrv: d.hrv ?? null,
+        rhr: d.rhr ?? null,
+      };
+      if(idx>=0) whoopData[idx]=row; else whoopData.push(row);
+      added++;
+    }
+    saveWhoop(); renderWhoop();
+    $('#whoopImportMsg').innerHTML = `<span style="color:#18a058">✓ Imported ${added} entries</span>`;
+    $('#whoopImport').value='';
+  }catch(e){ $('#whoopImportMsg').innerHTML = `<span style="color:#d63a3a">Import failed: ${e.message}</span>`; }
+};
+$('#whoopSampleBtn').onclick = ()=>{
+  whoopData = [
+    {date:"2026-06-22", recovery:47, sleep_hours:0, strain:4.0, hrv:23.9, rhr:75},
+    {date:"2026-06-23", recovery:36, sleep_hours:0, strain:6.4, hrv:19.9, rhr:78},
+    {date:"2026-06-25", recovery:63, sleep_hours:6.63, strain:11.8, hrv:27.0, rhr:77},
+    {date:"2026-06-26", recovery:93, sleep_hours:6.57, strain:7.4, hrv:44.7, rhr:73},
+    {date:"2026-06-27", recovery:21, sleep_hours:3.12, strain:7.2, hrv:37.8, rhr:77},
+    {date:"2026-06-28", recovery:15, sleep_hours:4.9, strain:4.9, hrv:11.1, rhr:81},
+    {date:"2026-06-29", recovery:75, sleep_hours:5.85, strain:0.1, hrv:35.4, rhr:73},
+  ];
+  saveWhoop(); renderWhoop();
+  $('#whoopImportMsg').innerHTML = `<span style="color:#18a058">✓ Loaded sample WHOOP data (Jun 22-29)</span>`;
+};
+$('#whoopClearBtn').onclick = ()=>{ if(confirm('Clear all WHOOP data?')){ whoopData=[]; saveWhoop(); renderWhoop(); }};
+$('#whoopFileBtn').onclick = ()=>$('#whoopFile').click();
+$('#whoopFile').onchange = async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const data = JSON.parse(await f.text());
+    $('#whoopImport').value = JSON.stringify(Array.isArray(data)?data:data.whoop||[],null,2);
+    $('#whoopImportBtn').click();
+  }catch(err){ alert('Failed: '+err.message); }
+  e.target.value='';
+};
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+  // combine work hours by date with whoop
+  const workByDate = {};
+  for(const e of entries){ workByDate[e.date] = (workByDate[e.date]||0) + (+e.hours||0); }
+  const allDates = [...new Set([...Object.keys(workByDate), ...whoopData.map(w=>w.date)])].sort();
+  const labels = allDates.map(d=>d.slice(5));
+  const workHours = allDates.map(d=>workByDate[d]||0);
+  const recovery = allDates.map(d=>{
+    const w = whoopData.find(x=>x.date===d);
+    return w ? w.recovery : null;
+  });
+  // combined chart
+  if(chCombined) chCombined.destroy();
+  chCombined = new Chart($('#chartCombined'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'Work hours', data:workHours, backgroundColor:'rgba(232,93,58,.55)', yAxisID:'y', order:2},
+        {label:'Recovery %', data:recovery, type:'line', borderColor:'#2b7a6b', backgroundColor:'rgba(43,122,107,.1)', tension:.35, yAxisID:'y1', order:1, spanGaps:true, pointRadius:4}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{
+        y:{type:'linear',position:'left',beginAtZero:true,title:{display:true,text:'Work hours'},grid:{color:'#eee8e2'}},
+        y1:{type:'linear',position:'right',beginAtZero:true,max:100,title:{display:true,text:'Recovery %'},grid:{display:false}}
+      }
+    }
+  });
+  // hours by project pie
+  const byProj = {};
+  for(const e of entries){ byProj[e.project] = (byProj[e.project]||0) + (+e.hours||0); }
+  const pnames = Object.keys(byProj);
+  const pvals = pnames.map(p=>byProj[p]);
+  const pcolors = ['#e85d3a','#2b7a6b','#d4a82a','#6b5bcf','#cf4b7a','#3a8ecf','#e0943a','#5b9c3a','#9b5bcf','#3acfa8'];
+  if(chByProject) chByProject.destroy();
+  chByProject = new Chart($('#chartByProject'), {
+    type:'doughnut',
+    data:{labels:pnames, datasets:[{data:pvals, backgroundColor:pcolors}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:14}}}}
+  });
+  // correlation
+  const pairs = allDates.map(d=>{
+    const w = whoopData.find(x=>x.date===d);
+    const h = workByDate[d]||0;
+    return w && w.recovery!=null && h>0 ? [h, w.recovery] : null;
+  }).filter(Boolean);
+  let corrText = 'Not enough overlapping work+WHOOP days yet.<br>Log some work hours to see the correlation!';
+  if(pairs.length >= 3){
+    const n = pairs.length;
+    const xs = pairs.map(p=>p[0]), ys = pairs.map(p=>p[1]);
+    const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+    let num=0, dx=0, dy=0;
+    for(let i=0;i<n;i++){ const ax=xs[i]-mx, ay=ys[i]-my; num+=ax*ay; dx+=ax*ax; dy+=ay*ay; }
+    const r = num / Math.sqrt(dx*dy);
+    const dir = r < -0.3 ? '📉 More work → lower recovery' : r > 0.3 ? '📈 More work → higher recovery' : '➖ No strong link';
+    corrText = `<b>Work hours vs Recovery</b><br>
+      Correlation: <b>${r.toFixed(2)}</b> ${dir}<br>
+      Based on ${n} overlapping days<br><br>
+      <span class="muted" style="font-size:.82rem">Negative = long work days hurt recovery.<br>Track more days for a clearer picture!</span>`;
+  }
+  $('#corrBox').innerHTML = corrText;
+}
+
+/* ===== INIT ===== */
 $('#f_date').value = todayStr();
-render();
+renderWork();
 </script>
 </body>
 </html>
