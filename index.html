@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Hours Tracker – Angela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #f7f5f3;
+  --surface: #ffffff;
+  --ink: #1d1b1a;
+  --muted: #7a756f;
+  --line: #e5e1db;
+  --accent: #e85d3a;
+  --accent-2: #2b7a6b;
+  --accent-3: #d4a82a;
+  --accent-4: #6b5bcf;
+  --accent-5: #cf4b7a;
+  --accent-6: #3a8ecf;
+  --radius: 16px;
+  --shadow: 0 2px 16px rgba(40,30,20,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
+header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:.95rem;margin-top:4px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:1.35fr .9fr}
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+input,select{width:100%;font:inherit;font-size:.95rem;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border .15s}
+input:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.col-3{grid-column:span 3}
+.col-4{grid-column:span 4}
+.col-5{grid-column:span 5}
+.col-6{grid-column:span 6}
+.col-12{grid-column:span 12}
+@media(max-width:600px){.col-3,.col-4,.col-5,.col-6{grid-column:span 12}}
+.btn{font:inherit;font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:10px;border:0;cursor:pointer;transition:transform .06s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{background:#f0ece7;color:var(--ink)}
+.btn-sm{padding:7px 12px;font-size:.82rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.kpi .n{font-size:1.6rem;font-weight:800}
+.kpi .l{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:12px 10px;border-bottom:2px solid var(--line);font-weight:700}
+td{padding:11px 10px;border-bottom:1px solid #eee8e2;vertical-align:middle}
+tr:hover td{background:#faf8f6}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:600;background:#f0ece7;color:#5a524b}
+.task-id{font-family:ui-monospace,monospace;font-size:.84rem;background:#f4f0ec;padding:2px 7px;border-radius:6px}
+.hours{font-weight:700}
+.right{text-align:right}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:38px 10px}
+.del{color:#c0392b;cursor:pointer;font-weight:700;background:none;border:0;font-size:1.1rem}
+.del:hover{opacity:.7}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filter-bar select,.filter-bar input{width:auto;min-width:150px}
+footer{margin-top:40px;color:var(--muted);font-size:.82rem;text-align:center}
+a{color:var(--accent-2)}
+.project-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+/* project colors */
+.pc0{background:#e85d3a}
+.pc1{background:#2b7a6b}
+.pc2{background:#d4a82a}
+.pc3{background:#6b5bcf}
+.pc4{background:#cf4b7a}
+.pc5{background:#3a8ecf}
+.pc6{background:#e0943a}
+.pc7{background:#5b9c3a}
+.pc8{background:#9b5bcf}
+.pc9{background:#3acfa8}
+/* matching badges */
+.b0{background:#e85d3a}
+.b1{background:#2b7a6b}
+.b2{background:#c4951a}
+.b3{background:#6b5bcf}
+.b4{background:#cf4b7a}
+.b5{background:#3a8ecf}
+.b6{background:#e0943a}
+.b7{background:#5b9c3a}
+.b8{background:#9b5bcf}
+.b9{background:#18a07a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Work Hours <span>Tracker</span></h1>
+      <div class="sub">Log by task ID · color-coded by project · export to CSV / Google Sheets</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-ghost btn-sm" id="exportCsv">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" id="exportJson">⬇ Export JSON</button>
+      <button class="btn btn-ghost btn-sm" id="importBtn">⬆ Import</button>
+      <input type="file" id="importFile" accept=".json,.csv" hidden>
+    </div>
+  </header>
+
+  <div class="kpi-row" id="kpis">
+    <div class="kpi"><div class="n" id="k_today">0.0h</div><div class="l">Today</div></div>
+    <div class="kpi"><div class="n" id="k_week">0.0h</div><div class="l">This week</div></div>
+    <div class="kpi"><div class="n" id="k_month">0.0h</div><div class="l">This month</div></div>
+    <div class="kpi"><div class="n" id="k_total">0.0h</div><div class="l">All time</div></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:14px">Add entry</div>
+      <form id="entryForm" class="row">
+        <div class="col-3">
+          <label>Date</label>
+          <input type="date" id="f_date" required>
+        </div>
+        <div class="col-3">
+          <label>Hours</label>
+          <input type="number" id="f_hours" step="0.25" min="0" placeholder="2.5" required>
+        </div>
+        <div class="col-6">
+          <label>Project</label>
+          <input type="text" id="f_project" list="projectList" placeholder="Compass Ultra" required>
+          <datalist id="projectList"></datalist>
+        </div>
+        <div class="col-6">
+          <label>Task ID</label>
+          <input type="text" id="f_task" placeholder="obsidian-284 / HAI-42 …" required>
+        </div>
+        <div class="col-6">
+          <label>Notes <span class="muted" style="font-weight:400;text-transform:none">(optional)</span></label>
+          <input type="text" id="f_notes" placeholder="Rubric repair, prompt eval…">
+        </div>
+        <div class="col-12" style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn btn-primary" type="submit">+ Add entry</button>
+          <button class="btn btn-ghost" type="button" id="clearForm">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:12px">Projects</div>
+      <div id="projectChips" style="display:flex;flex-wrap:wrap;gap:8px;font-size:.83rem"></div>
+      <div style="margin-top:18px;font-size:.82rem;color:var(--muted);line-height:1.55">
+        Tasks are auto color-coded by project.<br>
+        Data is saved locally in your browser.<br>
+        Export CSV → File → Import in Google Sheets.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="filter-bar">
+      <strong style="margin-right:6px">Entries</strong>
+      <select id="filterProject"><option value="">All projects</option></select>
+      <input type="month" id="filterMonth" title="Filter by month">
+      <input type="text" id="filterSearch" placeholder="Search task / notes…" style="flex:1;min-width:180px">
+      <button class="btn btn-ghost btn-sm" id="clearFilters">Clear filters</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="entriesTable">
+        <thead><tr>
+          <th>Date</th><th>Project</th><th>Task ID</th><th>Notes</th><th class="right">Hours</th><th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="emptyState" class="empty" style="display:none">No entries yet. Add your first one above ☝️</div>
+    </div>
+    <div style="text-align:right;margin-top:10px;font-weight:700" id="filteredTotal"></div>
+  </div>
+
+  <footer>
+    Built for Angela · <a href="https://github.com/DaCameraGirl/work-hours-tracker" target="_blank" rel="noopener">GitHub</a> · works offline · MIT
+  </footer>
+</div>
+
+<script>
+const LS_KEY = 'work_hours_v1';
+const COLORS = ['b0','b1','b2','b3','b4','b5','b6','b7','b8','b9'];
+const PCOLORS = ['pc0','pc1','pc2','pc3','pc4','pc5','pc6','pc7','pc8','pc9'];
+
+let entries = [];
+try{ entries = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){}
+
+const $ = s => document.querySelector(s);
+const fmtH = n => (+n).toFixed(n%1?2:1).replace(/\.?0+$/,'')+'h';
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(entries)); }
+function projectColor(project){
+  const projects = [...new Set(entries.map(e=>e.project))].sort();
+  let idx = projects.indexOf(project);
+  if(idx<0) idx = Math.abs([...project].reduce((a,c)=>a+c.charCodeAt(0),0)) % 10;
+  return {badge: COLORS[idx%10], dot: PCOLORS[idx%10]};
+}
+function projectMap(){
+  const map = {};
+  [...new Set(entries.map(e=>e.project))].sort().forEach((p,i)=>{
+    map[p] = {badge: COLORS[i%10], dot: PCOLORS[i%10]};
+  });
+  return map;
+}
+
+function refreshProjects(){
+  const projects = [...new Set(entries.map(e=>e.project))].sort();
+  $('#projectList').innerHTML = projects.map(p=>`<option value="${p.replace(/"/g,'&quot;')}">`).join('');
+  $('#filterProject').innerHTML = '<option value="">All projects</option>' + projects.map(p=>`<option>${p.replace(/</g,'&lt;')}</option>`).join('');
+  const pmap = projectMap();
+  $('#projectChips').innerHTML = projects.length ? projects.map(p=>{
+    const c = pmap[p];
+    return `<span><span class="project-dot ${c.dot}"></span>${p}</span>`;
+  }).join(' · ') : '<span class="muted">No projects yet</span>';
+}
+
+function kpis(){
+  const now = new Date();
+  const d0 = todayStr();
+  const weekStart = new Date(now); weekStart.setDate(now.getDate() - now.getDay());
+  const ws = weekStart.toISOString().slice(0,10);
+  const ms = now.toISOString().slice(0,7);
+  let t=0,w=0,m=0,tot=0;
+  for(const e of entries){
+    const h = +e.hours||0; tot+=h;
+    if(e.date===d0) t+=h;
+    if(e.date>=ws) w+=h;
+    if(e.date.slice(0,7)===ms) m+=h;
+  }
+  $('#k_today').textContent = fmtH(t);
+  $('#k_week').textContent = fmtH(w);
+  $('#k_month').textContent = fmtH(m);
+  $('#k_total').textContent = fmtH(tot);
+}
+
+function render(){
+  refreshProjects(); kpis();
+  const fp = $('#filterProject').value;
+  const fm = $('#filterMonth').value;
+  const fs = ($('#filterSearch').value||'').toLowerCase();
+  const pmap = projectMap();
+  let rows = entries.map((e,i)=>({...e,_i:i}))
+    .filter(e=>!fp || e.project===fp)
+    .filter(e=>!fm || e.date.startsWith(fm))
+    .filter(e=>!fs || (e.task+e.notes+e.project).toLowerCase().includes(fs))
+    .sort((a,b)=> b.date.localeCompare(a.date) || b._i - a._i);
+  const tbody = $('#tbody');
+  tbody.innerHTML = rows.map(e=>{
+    const c = pmap[e.project] || {badge:'b0',dot:'pc0'};
+    return `<tr>
+      <td>${e.date}</td>
+      <td><span class="badge ${c.badge}">${e.project}</span></td>
+      <td><span class="task-id">${e.task.replace(/</g,'&lt;')}</span></td>
+      <td class="muted">${(e.notes||'').replace(/</g,'&lt;')}</td>
+      <td class="right hours">${fmtH(e.hours)}</td>
+      <td><button class="del" data-i="${e._i}" title="Delete">×</button></td>
+    </tr>`;
+  }).join('');
+  $('#emptyState').style.display = rows.length ? 'none' : '';
+  const sum = rows.reduce((s,e)=>s+(+e.hours||0),0);
+  $('#filteredTotal').textContent = rows.length ? `Filtered total: ${fmtH(sum)}  ·  ${rows.length} entries` : '';
+  tbody.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+    if(confirm('Delete this entry?')){ entries.splice(+b.dataset.i,1); save(); render(); }
+  });
+}
+
+// add
+$('#entryForm').onsubmit = e=>{
+  e.preventDefault();
+  entries.push({
+    date: $('#f_date').value,
+    hours: parseFloat($('#f_hours').value),
+    project: $('#f_project').value.trim(),
+    task: $('#f_task').value.trim(),
+    notes: $('#f_notes').value.trim(),
+  });
+  save(); render();
+  $('#f_task').value=''; $('#f_notes').value=''; $('#f_hours').value='';
+  $('#f_task').focus();
+};
+$('#clearForm').onclick = ()=>{ $('#entryForm').reset(); $('#f_date').value = todayStr(); };
+
+// filters
+$('#filterProject').onchange = render;
+$('#filterMonth').onchange = render;
+$('#filterSearch').oninput = render;
+$('#clearFilters').onclick = ()=>{ $('#filterProject').value=''; $('#filterMonth').value=''; $('#filterSearch').value=''; render(); };
+
+// export
+$('#exportCsv').onclick = ()=>{
+  const rows = [['date','project','task_id','hours','notes'], ...entries.map(e=>[e.date,e.project,e.task,e.hours,e.notes||''])];
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='work-hours.csv'; a.click();
+};
+$('#exportJson').onclick = ()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));
+  a.download='work-hours.json'; a.click();
+};
+
+// import
+$('#importBtn').onclick = ()=>$('#importFile').click();
+$('#importFile').onchange = async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const txt = await f.text();
+  try{
+    let data;
+    if(f.name.endsWith('.json')) data = JSON.parse(txt);
+    else { // csv
+      const lines = txt.trim().split(/\r?\n/);
+      const head = lines[0].toLowerCase();
+      data = lines.slice(1).map(l=>{
+        const m = [...l.matchAll(/"([^"]*(?:""[^"]*)*)"/g)].map(x=>x[1].replace(/""/g,'"'));
+        const [date,project,task,hours,notes] = m;
+        return {date,project,task,hours:parseFloat(hours),notes};
+      });
+    }
+    if(Array.isArray(data) && confirm(`Import ${data.length} entries? This will merge with existing.`)){
+      entries = entries.concat(data.filter(x=>x.date&&x.project&&x.task));
+      save(); render();
+    }
+  }catch(err){ alert('Import failed: '+err.message); }
+  e.target.value='';
+};
+
+// init
+$('#f_date').value = todayStr();
+render();
+</script>
+</body>
+</html>
