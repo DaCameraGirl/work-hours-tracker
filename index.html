@@ -255,13 +255,15 @@ let whoopData = []; try{ whoopData = JSON.parse(localStorage.getItem(LS_WHOOP)||
 /* Pre-seed WHOOP with Angela's actual June 22-29 data if empty */
 if(!whoopData.length){
   whoopData = [
-    {date:"2026-06-22", recovery:47, sleep_hours:0, strain:4.0, hrv:23.9, rhr:75},
-    {date:"2026-06-23", recovery:36, sleep_hours:0, strain:6.4, hrv:19.9, rhr:78},
-    {date:"2026-06-25", recovery:63, sleep_hours:6.63, strain:11.8, hrv:27.0, rhr:77},
-    {date:"2026-06-26", recovery:93, sleep_hours:6.57, strain:7.4, hrv:44.7, rhr:73},
-    {date:"2026-06-27", recovery:21, sleep_hours:3.12, strain:7.2, hrv:37.8, rhr:77},
-    {date:"2026-06-28", recovery:15, sleep_hours:4.9, strain:4.9, hrv:11.1, rhr:81},
-    {date:"2026-06-29", recovery:75, sleep_hours:5.85, strain:0.1, hrv:35.4, rhr:73},
+    {date:"2026-06-20", recovery:53, sleep_hours:0, strain:5.3, hrv:29.8, rhr:78},
+    {date:"2026-06-21", recovery:45, sleep_hours:4.58, strain:12.9, hrv:25.5, rhr:75},
+    {date:"2026-06-22", recovery:47, sleep_hours:7.43, strain:7.7, hrv:23.9, rhr:75},
+    {date:"2026-06-23", recovery:36, sleep_hours:5.23, strain:4.6, hrv:19.9, rhr:78},
+    {date:"2026-06-25", recovery:63, sleep_hours:6.84, strain:7.4, hrv:27.0, rhr:77},
+    {date:"2026-06-26", recovery:93, sleep_hours:6.59, strain:4.5, hrv:44.7, rhr:73},
+    {date:"2026-06-27", recovery:21, sleep_hours:3.11, strain:6.4, hrv:37.8, rhr:77},
+    {date:"2026-06-28", recovery:15, sleep_hours:4.92, strain:6.0, hrv:11.1, rhr:81},
+    {date:"2026-06-29", recovery:75, sleep_hours:5.89, strain:7.0, hrv:35.4, rhr:73},
   ];
   localStorage.setItem(LS_WHOOP, JSON.stringify(whoopData));
 }
@@ -500,16 +502,18 @@ $('#whoopImportBtn').onclick = ()=>{
 };
 $('#whoopSampleBtn').onclick = ()=>{
   whoopData = [
-    {date:"2026-06-22", recovery:47, sleep_hours:0, strain:4.0, hrv:23.9, rhr:75},
-    {date:"2026-06-23", recovery:36, sleep_hours:0, strain:6.4, hrv:19.9, rhr:78},
-    {date:"2026-06-25", recovery:63, sleep_hours:6.63, strain:11.8, hrv:27.0, rhr:77},
-    {date:"2026-06-26", recovery:93, sleep_hours:6.57, strain:7.4, hrv:44.7, rhr:73},
-    {date:"2026-06-27", recovery:21, sleep_hours:3.12, strain:7.2, hrv:37.8, rhr:77},
-    {date:"2026-06-28", recovery:15, sleep_hours:4.9, strain:4.9, hrv:11.1, rhr:81},
-    {date:"2026-06-29", recovery:75, sleep_hours:5.85, strain:0.1, hrv:35.4, rhr:73},
+    {date:"2026-06-20", recovery:53, sleep_hours:0, strain:5.3, hrv:29.8, rhr:78},
+    {date:"2026-06-21", recovery:45, sleep_hours:4.58, strain:12.9, hrv:25.5, rhr:75},
+    {date:"2026-06-22", recovery:47, sleep_hours:7.43, strain:7.7, hrv:23.9, rhr:75},
+    {date:"2026-06-23", recovery:36, sleep_hours:5.23, strain:4.6, hrv:19.9, rhr:78},
+    {date:"2026-06-25", recovery:63, sleep_hours:6.84, strain:7.4, hrv:27.0, rhr:77},
+    {date:"2026-06-26", recovery:93, sleep_hours:6.59, strain:4.5, hrv:44.7, rhr:73},
+    {date:"2026-06-27", recovery:21, sleep_hours:3.11, strain:6.4, hrv:37.8, rhr:77},
+    {date:"2026-06-28", recovery:15, sleep_hours:4.92, strain:6.0, hrv:11.1, rhr:81},
+    {date:"2026-06-29", recovery:75, sleep_hours:5.89, strain:7.0, hrv:35.4, rhr:73},
   ];
   saveWhoop(); renderWhoop();
-  $('#whoopImportMsg').innerHTML = `<span style="color:#18a058">✓ Loaded sample WHOOP data (Jun 22-29)</span>`;
+  $('#whoopImportMsg').innerHTML = `<span style="color:#18a058">✓ Loaded sample WHOOP data (Jun 20-29)</span>`;
 };
 $('#whoopClearBtn').onclick = ()=>{ if(confirm('Clear all WHOOP data?')){ whoopData=[]; saveWhoop(); renderWhoop(); }};
 $('#whoopFileBtn').onclick = ()=>$('#whoopFile').click();
