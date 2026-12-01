@@ -31,3 +31,18 @@ Enable Pages on this repo (Settings → Pages → Source: main / root) to get a 
 ### License
 
 MIT
+
+# work-hours-tracker
+
+Pretty offline work hours tracker – log by task ID & project, color-coded, export to Google Sheets
+
+## Live demo
+
+https://dacameragirl.github.io/work-hours-tracker/
+
+
+## Portfolio status
+
+Public project repository. Existing documentation and multilingual content are preserved. Live-link information is included only from verified repository metadata. No application audit, gameplay test, build, dependency install, or deployment change is claimed.
+
+
